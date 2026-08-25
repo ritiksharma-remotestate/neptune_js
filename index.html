@@ -40,7 +40,7 @@
             <div class="profile-dropdown">
               <a href="#">Profile</a>
               <a href="#">Settings</a>
-              <button>Logout</button>
+              <button id="logout">Logout</button>
             </div>
           </div>
 
@@ -50,7 +50,7 @@
               Home
             </a>
 
-            <a href="#" class="active">
+            <a href="#">
               <img src="./assets/file.svg" alt="" />
               Documents
             </a>
@@ -133,15 +133,33 @@
 
             <br /><br />
 
-            <label>
-              Last modified:
-              <input type="text" id="document-description" />
-            </label>
-
-            <br /><br />
-
             <button id="add" type="submit">Add Document</button>
             <button type="button" id="close-modal">Cancel</button>
+          </form>
+        </dialog>
+        <dialog id="edit-modal">
+          <h2>Edit Document</h2>
+
+          <form id="edit-form">
+            <label>
+              Document Name:
+              <input type="text" id="edit-document-name" required />
+            </label>
+
+            <label>
+              Status:
+              <select id="edit-document-type" required>
+                <option value="">Select status</option>
+                <option value="Needs Signing">Needs Signing</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+
+            <div>
+              <button id="save-edit" type="submit">Save Changes</button>
+              <button type="button" id="close-edit-modal">Cancel</button>
+            </div>
           </form>
         </dialog>
 
@@ -174,212 +192,7 @@
               </tr>
             </thead>
 
-            <tbody id="table-body" class="table-data">
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-
-                <td>
-                  <span class="status sign"> Needs Signing </span>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Sign now</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-
-                <td>
-                  <span class="status pending"> Pending </span>
-
-                  <p class="pending-info">
-                    Waiting for <i class="waiting-person">1 person</i>
-                  </p>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Preview</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-
-                <td>
-                  <span class="status pending"> Pending </span>
-                  <p class="pending-info">
-                    Waiting for <i class="waiting-person">1 person</i>
-                  </p>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Preview</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-                <td>
-                  <span class="status complete"> Completed </span>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Download PDF</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-
-                <td>
-                  <span class="status complete"> Completed </span>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Download PDF</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-
-              <tr>
-                <td>
-                  <span class="cell-flex">
-                    <input class="check-box" type="checkbox" />
-                    <span class="icon-spacer"></span>
-                    <b class="document-title">Title of Document Goes Here</b>
-                  </span>
-                </td>
-
-                <td>
-                  <span class="status complete"> Completed </span>
-                </td>
-
-                <td class="modified-date">
-                  <span>10/22/2024</span>
-                  <span>2:01 pm</span>
-                </td>
-                <td>
-                  <span class="action-buttons">
-                    <button class="btn">Download PDF</button>
-                    <img
-                      class="dots"
-                      src="./assets/vertical_dots.svg"
-                      alt="More options"
-                    />
-                    <div class="more-dropdown">
-                      <a href="#" class="edit-document">Edit</a>
-                      <a href="#" class="delete-document">Delete</a>
-                    </div>
-                  </span>
-                </td>
-              </tr>
-            </tbody>
+            <tbody id="table-body" class="table-data"></tbody>
           </table>
         </div>
       </main>
