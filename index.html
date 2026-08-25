@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Documents</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div>
+          <div class="logo">
+            <img src="./assets/neptune_logo.jpg" alt="Neptune Logo" />
+          </div>
+
+          <div class="profile">
+            <div class="avatar">
+              <img src="./assets/logo.png" alt="User Avatar" />
+            </div>
+
+            <span class="profile-info">
+              <b class="profile-name">Jessica Thompson</b>
+              <small class="profile-role">Primary User</small>
+            </span>
+
+            <img
+              class="arrow"
+              src="./assets/down_arrow.svg"
+              alt="Open profile menu"
+            />
+
+            <div class="profile-dropdown">
+              <a href="#">Profile</a>
+              <a href="#">Settings</a>
+              <button>Logout</button>
+            </div>
+          </div>
+
+          <nav class="nav-bar">
+            <a href="#">
+              <img src="./assets/home.svg" alt="" />
+              Home
+            </a>
+
+            <a href="#" class="active">
+              <img src="./assets/file.svg" alt="" />
+              Documents
+            </a>
+
+            <a href="#">
+              <img src="./assets/message.svg" alt="" />
+              Chat with Neptune
+            </a>
+
+            <a href="#">
+              <img src="./assets/help.svg" alt="" />
+              Help
+            </a>
+
+            <a href="#">
+              <img src="./assets/settings.svg" alt="" />
+              Settings
+            </a>
+          </nav>
+        </div>
+
+        <div class="help-box">
+          <img src="./assets/phone.svg" alt="Contact support" />
+
+          <h3 id="call">Having trouble?</h3>
+
+          <p id="help-text">
+            Feel free to contact us and we will always help you through the
+            process.
+          </p>
+
+          <button>Contact us</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="document">
+          <span><a class="document-home-link" href="#">Home</a></span>
+          <span class="breadcrumb-arrow">
+            <img src="./assets/arrow.svg" alt="" />
+          </span>
+          <span><a class="documents-link" href="#">Documents</a></span>
+        </div>
+
+        <div class="top">
+          <h1 class="page-title">My Documents</h1>
+          <div class="search-box">
+            <input
+              class="search-input"
+              type="text"
+              placeholder="Search documents"
+            />
+
+            <img src="./assets/search_icon.svg" alt="Search" />
+          </div>
+        </div>
+        <button id="add-document">+ Add Documents</button>
+
+        <button id="delete-document">- Delete All</button>
+        <dialog id="document-modal">
+          <h2>Add Document</h2>
+
+          <form id="document-form">
+            <label>
+              Document Name:
+              <input type="text" id="document-name" required />
+            </label>
+
+            <br /><br />
+
+            <label>
+              Status:
+              <select id="document-type" required>
+                <option value="">Select status</option>
+                <option value="Needs Signing">Needs Signing</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+
+            <br /><br />
+
+            <label>
+              Last modified:
+              <input type="text" id="document-description" />
+            </label>
+
+            <br /><br />
+
+            <button id="add" type="submit">Add Document</button>
+            <button type="button" id="close-modal">Cancel</button>
+          </form>
+        </dialog>
+
+        <div class="table-container">
+          <table class="document-table">
+            <colgroup>
+              <col class="col-document" />
+              <col class="col-status" />
+              <col class="col-modified" />
+              <col class="col-actions" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="document-name">
+                  <span class="cell-flex">
+                    <input id="select-all" type="checkbox" />
+                    <img
+                      class="small-arrow"
+                      src="./assets/down_arrow.svg"
+                      alt=""
+                    />Document Name
+                  </span>
+                </th>
+
+                <th>Status</th>
+
+                <th class="last-modified">Last Modified</th>
+
+                <th class="actions"></th>
+              </tr>
+            </thead>
+
+            <tbody id="table-body" class="table-data">
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status sign"> Needs Signing </span>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Sign now</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status pending"> Pending </span>
+
+                  <p class="pending-info">
+                    Waiting for <i class="waiting-person">1 person</i>
+                  </p>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Preview</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status pending"> Pending </span>
+                  <p class="pending-info">
+                    Waiting for <i class="waiting-person">1 person</i>
+                  </p>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Preview</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+                <td>
+                  <span class="status complete"> Completed </span>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Download PDF</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status complete"> Completed </span>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Download PDF</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="cell-flex">
+                    <input class="check-box" type="checkbox" />
+                    <span class="icon-spacer"></span>
+                    <b class="document-title">Title of Document Goes Here</b>
+                  </span>
+                </td>
+
+                <td>
+                  <span class="status complete"> Completed </span>
+                </td>
+
+                <td class="modified-date">
+                  <span>10/22/2024</span>
+                  <span>2:01 pm</span>
+                </td>
+                <td>
+                  <span class="action-buttons">
+                    <button class="btn">Download PDF</button>
+                    <img
+                      class="dots"
+                      src="./assets/vertical_dots.svg"
+                      alt="More options"
+                    />
+                    <div class="more-dropdown">
+                      <a href="#" class="edit-document">Edit</a>
+                      <a href="#" class="delete-document">Delete</a>
+                    </div>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
