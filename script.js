@@ -263,7 +263,6 @@ editForm.addEventListener("submit", (event) => {
 
   const newName = editDocumentName.value.trim();
   const newType = editDocumentType.value;
-  const newDescription = editDocumentDescription.value.trim();
 
   if (!newName || !newType) {
     return;
@@ -277,7 +276,6 @@ editForm.addEventListener("submit", (event) => {
 
   doc.name = newName;
   doc.type = newType;
-  doc.description = newDescription;
 
   localStorage.setItem("documents", JSON.stringify(documents));
 
@@ -291,12 +289,10 @@ editForm.addEventListener("submit", (event) => {
 
     documentName.textContent = newName;
 
-    // Update status
     status.textContent = newType;
     status.classList.remove("sign", "pending", "complete");
     status.classList.add(getStatusClass(newType));
 
-    // Update button
     button.textContent = getButtonText(newType);
 
     const existingPendingInfo = row.querySelector(".pending-info");
@@ -309,7 +305,6 @@ editForm.addEventListener("submit", (event) => {
       existingPendingInfo?.remove();
     }
 
-    description.innerHTML = newDescription;
   }
 
   editModal.close();
