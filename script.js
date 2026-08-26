@@ -114,6 +114,10 @@ documentForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = document.getElementById("document-name").value.trim();
+  if(name === ""){
+    alert("please type document name")
+    return;
+  }
   const type = document.getElementById("document-type").value;
 
   const now = Date.now();
