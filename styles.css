@@ -21,7 +21,7 @@ body {
 }
 
 .sidebar {
-  width: 300px;
+  width: 350px;
   max-height: 100vh;
   flex-shrink: 0;
   background: white;
@@ -363,9 +363,6 @@ nav a img {
   font-size: 16px;
 }
 
-.profile-role {
-  font-size: 10px;
-}
 
 .waiting-person {
   color: #436d7c;
@@ -417,12 +414,7 @@ nav a img {
 .col-actions {
   width: 15%;
 }
-.document-table th,
-.document-table td {
-  padding: 16px;
-  border-bottom: 1px solid #ddd;
-  vertical-align: middle;
-}
+
 .modified-date span {
   display: block;
 }
@@ -439,7 +431,7 @@ nav a img {
   top: calc(100% + 8px);
   right: 0;
 
-  width: 96%;
+  width: 100%;
 
   background-color: white;
   border: 1px solid #ddd;
