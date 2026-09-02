@@ -4,40 +4,25 @@ type DocumentData = {
   type: string;
   description: string;
 };
+const Status = {
+  SIGNING: "needs signing",
+  PENDING: "pending",
+  COMPLETED: "completed",
+};
 
-const profile = document.querySelector(".profile") as HTMLElement;
-const dropdown = document.querySelector(".profile-dropdown") as HTMLElement;
-const logout = document.getElementById("logout") as HTMLButtonElement;
+const profile: HTMLElement | null = document.querySelector(".profile");
+const dropdown: HTMLElement | null =
+  document.querySelector(".profile-dropdown");
+const logout: HTMLElement | null = document.getElementById("logout");
 
 const storedDocuments = localStorage.getItem("documents");
-
-let documents: DocumentData[] = storedDocuments
-  ? JSON.parse(storedDocuments)
-  : [];
-
-logout.addEventListener("click", () => {
-  window.location.href = "./login.html";
-});
-
-profile.addEventListener("click", () => {
-  dropdown.style.display =
-    dropdown.style.display === "block" ? "none" : "block";
-});
-
 const check = document.getElementById("select-all") as HTMLInputElement;
-
-check.addEventListener("change", function () {
-  document
-    .querySelectorAll<HTMLInputElement>(".check-box")
-    .forEach((checkbox) => {
-      checkbox.checked = this.checked;
-    });
-});
-
 const addDocument = document.getElementById(
   "add-document",
 ) as HTMLButtonElement;
-const modal = document.getElementById("document-modal") as HTMLDialogElement;
+const modal: HTMLDialogElement | null = document.getElementById(
+  "document-modal",
+) as HTMLDialogElement;
 const closeModal = document.getElementById("close-modal") as HTMLButtonElement;
 const documentForm = document.getElementById(
   "document-form",
@@ -46,12 +31,38 @@ const tableBody = document.getElementById(
   "table-body",
 ) as HTMLTableSectionElement;
 
+let documents: DocumentData[] = storedDocuments
+  ? JSON.parse(storedDocuments)
+  : [];
+
+logout?.addEventListener("click", () => {
+  window.location.href = "./login.html";
+});
+
+profile?.addEventListener("click", () => {
+  if (dropdown) {
+    dropdown.style.display =
+      dropdown.style.display === "block" ? "none" : "block";
+  }
+});
+
+check.addEventListener("change", function () {
+  const checkboxes = Array.from(
+    document.querySelectorAll<HTMLInputElement>(".check-box"),
+  );
+
+  checkboxes.map((checkbox) => {
+    checkbox.checked = this.checked;
+    return checkbox;
+  });
+});
+
 addDocument.addEventListener("click", () => {
-  modal.showModal();
+  modal?.showModal();
 });
 
 closeModal.addEventListener("click", () => {
-  modal.close();
+  modal?.close();
 });
 
 function createRow(doc: DocumentData): void {
@@ -103,15 +114,15 @@ function createRow(doc: DocumentData): void {
 function getStatusClass(status: string): string {
   const normalizedStatus = status?.trim().toLowerCase();
 
-  if (normalizedStatus === "needs signing") {
+  if (normalizedStatus === Status.SIGNING) {
     return "sign";
   }
 
-  if (normalizedStatus === "pending") {
+  if (normalizedStatus === Status.PENDING) {
     return "pending";
   }
 
-  if (normalizedStatus === "completed") {
+  if (normalizedStatus === Status.COMPLETED) {
     return "complete";
   }
 
@@ -182,13 +193,16 @@ deleteAll.addEventListener("click", (): void => {
     return;
   }
 
-  selectedDocuments.forEach((checkbox) => {
+  const rows = Array.from(selectedDocuments).map((checkbox) => {
     const row = checkbox.closest("tr") as HTMLTableRowElement;
     const id = Number(row.dataset.id);
-    if (Number.isNaN(id)) return;
-    documents = documents.filter((doc) => doc.id !== id);
 
+    if (Number.isNaN(id)) return null;
+
+    documents = documents.filter((doc) => doc.id !== id);
     row.remove();
+
+    return row;
   });
 
   localStorage.setItem("documents", JSON.stringify(documents));
@@ -219,10 +233,16 @@ tableBody.addEventListener("click", (e): void => {
     const row = e.target.closest("tr") as HTMLTableRowElement;
     const dropdown = row.querySelector(".more-dropdown") as HTMLElement;
 
-    document.querySelectorAll<HTMLElement>(".more-dropdown").forEach((menu) => {
+    const menus = Array.from(
+      document.querySelectorAll<HTMLElement>(".more-dropdown"),
+    );
+
+    menus.map((menu) => {
       if (menu !== dropdown) {
         menu.style.display = "none";
       }
+
+      return menu;
     });
 
     dropdown.style.display =
@@ -282,9 +302,11 @@ const searchInput = document.querySelector(".search-input") as HTMLInputElement;
 
 searchInput.addEventListener("input", function (): void {
   const searchValue = searchInput.value.toLowerCase().trim();
-  const rows = tableBody.querySelectorAll<HTMLTableRowElement>("tr");
+  const rows = Array.from(
+    tableBody.querySelectorAll<HTMLTableRowElement>("tr"),
+  );
 
-  rows.forEach((row) => {
+  const result = rows.map((row) => {
     const documentTitle = row.querySelector(".document-title") as HTMLElement;
     const documentName = documentTitle.textContent?.toLowerCase();
 
@@ -293,6 +315,8 @@ searchInput.addEventListener("input", function (): void {
     } else {
       row.style.display = "none";
     }
+
+    return row;
   });
 });
 
@@ -300,12 +324,16 @@ document.addEventListener("click", (e) => {
   if (!(e.target instanceof HTMLElement)) {
     return;
   }
+
   if (!e.target.matches(".dots") && !e.target.closest(".more-dropdown")) {
-    document
-      .querySelectorAll<HTMLElement>(".more-dropdown")
-      .forEach((dropdown) => {
-        dropdown.style.display = "none";
-      });
+    const value = Array.from(
+      document.querySelectorAll<HTMLElement>(".more-dropdown"),
+    );
+
+    const result = value.map((dropdown) => {
+      dropdown.style.display = "none";
+      return dropdown;
+    });
   }
 });
 
@@ -354,7 +382,7 @@ editForm.addEventListener("submit", (event): void => {
       ".pending-info",
     ) as HTMLElement | null;
     //  to add pending info====
-    if (newType.trim().toLowerCase() === "pending") {
+    if (newType.trim().toLowerCase() === Status.PENDING) {
       if (!existingPendingInfo) {
         status.insertAdjacentHTML("afterend", getPendingInfo(newType));
       }
@@ -397,15 +425,15 @@ function formatDateTime(timestamp: number): string {
 }
 
 function getButtonText(type: string): string {
-  if (type === "Needs Signing") {
+  if (type === Status.SIGNING) {
     return "Sign now";
   }
 
-  if (type === "Pending") {
+  if (type === Status.PENDING) {
     return "Preview";
   }
 
-  if (type === "Completed") {
+  if (type === Status.COMPLETED) {
     return "Download PDF";
   }
 
@@ -413,7 +441,7 @@ function getButtonText(type: string): string {
 }
 
 function getPendingInfo(type: string): string {
-  if (type?.trim().toLowerCase() === "pending") {
+  if (type?.trim().toLowerCase() === Status.PENDING) {
     return `
       <p class="pending-info">
         Waiting for <i class="waiting-person">1 person</i>
@@ -424,16 +452,21 @@ function getPendingInfo(type: string): string {
   return "";
 }
 
-const navLinks = document.querySelectorAll<HTMLElement>(".nav-bar a");
+const navLinks = Array.from(
+  document.querySelectorAll<HTMLElement>(".nav-bar a"),
+);
 
-navLinks.forEach((link) => {
+const res = navLinks.map((link) => {
   link.addEventListener("click", function (e) {
     e.preventDefault();
 
-    navLinks.forEach((item) => {
+    navLinks.map((item) => {
       item.classList.remove("active");
+      return item;
     });
 
     this.classList.add("active");
   });
+
+  return link;
 });

@@ -1,36 +1,44 @@
 "use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const Status = {
+    SIGNING: "needs signing",
+    PENDING: "pending",
+    COMPLETED: "completed",
+};
 const profile = document.querySelector(".profile");
 const dropdown = document.querySelector(".profile-dropdown");
 const logout = document.getElementById("logout");
 const storedDocuments = localStorage.getItem("documents");
-let documents = storedDocuments
-    ? JSON.parse(storedDocuments)
-    : [];
-logout.addEventListener("click", () => {
-    window.location.href = "./login.html";
-});
-profile.addEventListener("click", () => {
-    dropdown.style.display =
-        dropdown.style.display === "block" ? "none" : "block";
-});
 const check = document.getElementById("select-all");
-check.addEventListener("change", function () {
-    document
-        .querySelectorAll(".check-box")
-        .forEach((checkbox) => {
-        checkbox.checked = this.checked;
-    });
-});
 const addDocument = document.getElementById("add-document");
 const modal = document.getElementById("document-modal");
 const closeModal = document.getElementById("close-modal");
 const documentForm = document.getElementById("document-form");
 const tableBody = document.getElementById("table-body");
+let documents = storedDocuments
+    ? JSON.parse(storedDocuments)
+    : [];
+logout?.addEventListener("click", () => {
+    window.location.href = "./login.html";
+});
+profile?.addEventListener("click", () => {
+    if (dropdown) {
+        dropdown.style.display =
+            dropdown.style.display === "block" ? "none" : "block";
+    }
+});
+check.addEventListener("change", function () {
+    const checkboxes = Array.from(document.querySelectorAll(".check-box"));
+    checkboxes.map((checkbox) => {
+        checkbox.checked = this.checked;
+        return checkbox;
+    });
+});
 addDocument.addEventListener("click", () => {
-    modal.showModal();
+    modal?.showModal();
 });
 closeModal.addEventListener("click", () => {
-    modal.close();
+    modal?.close();
 });
 function createRow(doc) {
     const row = document.createElement("tr");
@@ -76,13 +84,13 @@ function createRow(doc) {
 }
 function getStatusClass(status) {
     const normalizedStatus = status?.trim().toLowerCase();
-    if (normalizedStatus === "needs signing") {
+    if (normalizedStatus === Status.SIGNING) {
         return "sign";
     }
-    if (normalizedStatus === "pending") {
+    if (normalizedStatus === Status.PENDING) {
         return "pending";
     }
-    if (normalizedStatus === "completed") {
+    if (normalizedStatus === Status.COMPLETED) {
         return "complete";
     }
     return "";
@@ -126,13 +134,14 @@ deleteAll.addEventListener("click", () => {
     if (!confirm("Are you sure you want to delete the selected documents?")) {
         return;
     }
-    selectedDocuments.forEach((checkbox) => {
+    const rows = Array.from(selectedDocuments).map((checkbox) => {
         const row = checkbox.closest("tr");
         const id = Number(row.dataset.id);
         if (Number.isNaN(id))
-            return;
+            return null;
         documents = documents.filter((doc) => doc.id !== id);
         row.remove();
+        return row;
     });
     localStorage.setItem("documents", JSON.stringify(documents));
     check.checked = false;
@@ -150,10 +159,12 @@ tableBody.addEventListener("click", (e) => {
     if (e.target.matches(".dots")) {
         const row = e.target.closest("tr");
         const dropdown = row.querySelector(".more-dropdown");
-        document.querySelectorAll(".more-dropdown").forEach((menu) => {
+        const menus = Array.from(document.querySelectorAll(".more-dropdown"));
+        menus.map((menu) => {
             if (menu !== dropdown) {
                 menu.style.display = "none";
             }
+            return menu;
         });
         dropdown.style.display =
             dropdown.style.display === "block" ? "none" : "block";
@@ -194,8 +205,8 @@ tableBody.addEventListener("click", (e) => {
 const searchInput = document.querySelector(".search-input");
 searchInput.addEventListener("input", function () {
     const searchValue = searchInput.value.toLowerCase().trim();
-    const rows = tableBody.querySelectorAll("tr");
-    rows.forEach((row) => {
+    const rows = Array.from(tableBody.querySelectorAll("tr"));
+    const result = rows.map((row) => {
         const documentTitle = row.querySelector(".document-title");
         const documentName = documentTitle.textContent?.toLowerCase();
         if (documentName?.includes(searchValue)) {
@@ -204,6 +215,7 @@ searchInput.addEventListener("input", function () {
         else {
             row.style.display = "none";
         }
+        return row;
     });
 });
 document.addEventListener("click", (e) => {
@@ -211,10 +223,10 @@ document.addEventListener("click", (e) => {
         return;
     }
     if (!e.target.matches(".dots") && !e.target.closest(".more-dropdown")) {
-        document
-            .querySelectorAll(".more-dropdown")
-            .forEach((dropdown) => {
+        const value = Array.from(document.querySelectorAll(".more-dropdown"));
+        const result = value.map((dropdown) => {
             dropdown.style.display = "none";
+            return dropdown;
         });
     }
 });
@@ -248,7 +260,7 @@ editForm.addEventListener("submit", (event) => {
         description.innerHTML = doc.description;
         const existingPendingInfo = row.querySelector(".pending-info");
         //  to add pending info====
-        if (newType.trim().toLowerCase() === "pending") {
+        if (newType.trim().toLowerCase() === Status.PENDING) {
             if (!existingPendingInfo) {
                 status.insertAdjacentHTML("afterend", getPendingInfo(newType));
             }
@@ -282,19 +294,19 @@ function formatDateTime(timestamp) {
   `;
 }
 function getButtonText(type) {
-    if (type === "Needs Signing") {
+    if (type === Status.SIGNING) {
         return "Sign now";
     }
-    if (type === "Pending") {
+    if (type === Status.PENDING) {
         return "Preview";
     }
-    if (type === "Completed") {
+    if (type === Status.COMPLETED) {
         return "Download PDF";
     }
     return "";
 }
 function getPendingInfo(type) {
-    if (type?.trim().toLowerCase() === "pending") {
+    if (type?.trim().toLowerCase() === Status.PENDING) {
         return `
       <p class="pending-info">
         Waiting for <i class="waiting-person">1 person</i>
@@ -303,13 +315,16 @@ function getPendingInfo(type) {
     }
     return "";
 }
-const navLinks = document.querySelectorAll(".nav-bar a");
-navLinks.forEach((link) => {
+const navLinks = Array.from(document.querySelectorAll(".nav-bar a"));
+const res = navLinks.map((link) => {
     link.addEventListener("click", function (e) {
         e.preventDefault();
-        navLinks.forEach((item) => {
+        navLinks.map((item) => {
             item.classList.remove("active");
+            return item;
         });
         this.classList.add("active");
     });
+    return link;
 });
+//# sourceMappingURL=script.js.map
